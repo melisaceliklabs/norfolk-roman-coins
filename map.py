@@ -12,7 +12,15 @@ targets = ["Breckland", "Broadland", "Great Yarmouth",
            "Norwich", "South Norfolk"]
 norfolk = gdf[gdf["LAD24NM"].isin(targets)].copy()
 
-counts = pd.read_csv("norfolk_district_counts.csv")
+# Count records per district straight from the PAS export, so the script
+# runs from a fresh clone without any intermediate file.
+finds = pd.read_csv("norfolk-finds.csv", encoding="latin-1", low_memory=False)
+counts = (
+    finds.dropna(subset=["district"])
+    .groupby("district")
+    .size()
+    .reset_index(name="coin_count")
+)
 
 merged = norfolk.merge(counts, left_on="LAD24NM", right_on="district", how="left")
 
