@@ -5,7 +5,7 @@ Establishes the counting unit used throughout the project: a PAS record is
 not always a single coin. The `quantity` field can exceed 1 where a record
 covers a group or hoard, so record counts and coin counts diverge.
 
-Run:  python 01_data_overview.py
+Run:  python data_overview.py
 """
 
 import pandas as pd
